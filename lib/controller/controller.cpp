@@ -13,6 +13,7 @@ void IRAM_ATTR onTimerISR()
 MPCcontroller::MPCcontroller()
 {
     _timer = nullptr;
+    init();
 }
 
 MPCcontroller::~MPCcontroller()
@@ -48,9 +49,9 @@ void MPCcontroller::run()
     }
 
     controlFlag = false;
-    //1. Read reference and measurement from the motor
-    reference = motor.readReference();
-    measurement = motor.readPosition();
+    //1. Read reference and measurement from the plant
+    reference = plant.readReference();
+    measurement = plant.readMeasurement();
 
     //2. Update the AKF with the measurement
     akf.predict(control_signal_u);
@@ -67,9 +68,9 @@ void MPCcontroller::run()
     mpc.solve(xh, xss, uss);
     control_signal_u = mpc.getControl();
 
-    //5. Send control signal to the motor
-    if(fabs(motor.readReference() - motor.readPosition()) <= Tolerance) control_signal_u = 0.0f;
-    motor.applyControl(control_signal_u);
+    //5. Send control signal to the plant
+    if(fabs(plant.readReference() - plant.readMeasurement()) <= Tolerance) control_signal_u = 0.0f;
+    plant.applyControl(control_signal_u);
 
 }
 void MPCcontroller::initializeTemporizator(uint32_t period_ms)

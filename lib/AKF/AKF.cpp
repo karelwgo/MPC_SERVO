@@ -12,7 +12,7 @@ AKF::~AKF()
 
 void AKF::init()
 {
-    // Estado estimado inicial
+    // Initial stiamte state
     for (uint8_t i = 0; i < 4; i++)
     {
         _xh[i] = 0.0f;
@@ -22,7 +22,7 @@ void AKF::init()
 
 void AKF::predict(float u)
 {
-    //Necesario usar un MatrixData.h para definir las matrices A, B, C y L
+    //Must be used with MatrixData.h in order to define A, B, C y L
     _xp[0] = (A_aug[0][0]*_xh[0] + A_aug[0][1]*_xh[1] + A_aug[0][2]*_xh[2] + A_aug[0][3]*_xh[3]) + B_aug[0]*u;
     _xp[1] = (A_aug[1][0]*_xh[0] + A_aug[1][1]*_xh[1] + A_aug[1][2]*_xh[2] + A_aug[1][3]*_xh[3]) + B_aug[1]*u;
     _xp[2] = (A_aug[2][0]*_xh[0] + A_aug[2][1]*_xh[1] + A_aug[2][2]*_xh[2] + A_aug[2][3]*_xh[3]) + B_aug[2]*u;

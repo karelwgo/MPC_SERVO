@@ -3,7 +3,7 @@
 
 #include <Arduino.h>
 #include "AKF.h"
-#include "Motor.h"
+#include "Plant.h"
 #include "MPC.h"
 #include "SSTO.h"
 
@@ -21,9 +21,9 @@ class MPCcontroller
         float measurement;
         float disturbance;
         float control_signal_u;
-        float xh[4]; // Estado estimado del AKF
-        float xss[3]; // Estado de referencia del SSTO
-        float uss; // Entrada de control del SSTO
+        float xh[4]; // Estimate estate of AKF
+        float xss[3]; // Reference estate of SSTO
+        float uss; // Input control of SSTO
 
     public:
         MPCcontroller();
@@ -37,7 +37,7 @@ class MPCcontroller
         void IRAM_ATTR triggerControlFlag();
 
         //motor
-        Motor motor;
+        Plant plant;
         //AKF
         AKF akf;
 };

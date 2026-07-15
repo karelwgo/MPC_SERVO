@@ -17,8 +17,8 @@ class AKF
         float getDisturbance() const;
 
     private:
-        float _xh[4];//Estado estimado
-        float _xp[4];//Estado predicho 
+        float _xh[4];//Estimate estate
+        float _xp[4];//Predicted estate 
 
 };
 #endif // __AKF_H__
