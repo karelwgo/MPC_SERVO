@@ -76,7 +76,7 @@ Reference
 ```cpp
 #include "controller.h"
 
-MPCcontroller controller;
+MPCcontroller mpcController;
 
 void setup()
 {
