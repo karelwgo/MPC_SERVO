@@ -54,7 +54,7 @@ The user must export and provide:
 These matrices are stored inside `MatrixData.h`.
 
 The execution flow is:
-
+``` text 
 Reference
      │
      ▼
@@ -68,7 +68,7 @@ Reference
      │
      ▼
  Control signal
-
+```
 ---
 
 ## Typical Usage
